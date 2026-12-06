@@ -1,0 +1,30 @@
+# 외부 DB/Redis/주소 API에 접속하지 않는 로컬 목 데이터 시연 프로필
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:oms_demo;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+  session:
+    store-type: none
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+juso:
+  search:
+    key: local-demo
+  migration:
+    key: local-demo
+security:
+  remember-me:
+    key: local-demo
+    ttl: 1209600
+jasypt:
+  encryptor:
+    password: local-demo-not-for-production

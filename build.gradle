@@ -96,3 +96,7 @@ jar {
 springBoot {
 	buildInfo()
 }
+// 시연 실행에서만 공개 저장소에 없는 외부 주소 클라이언트 소스를 제외한다.
+if (project.hasProperty('demo')) {
+    sourceSets.main.java.exclude('**/AdsClientDeltaClient.java')
+}
