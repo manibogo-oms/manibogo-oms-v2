@@ -11,6 +11,8 @@ import org.springframework.core.io.ClassPathResource;
 import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.crypto.factory.PasswordEncoderFactories;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
@@ -28,7 +30,8 @@ public class DemoRuntimeConfiguration {
         http.authorizeHttpRequests(request -> request
                 .requestMatchers("/v2/**").hasAnyRole("ADMIN", "LOGISTICS")
                 .anyRequest().permitAll())
-            .formLogin(Customizer.withDefaults());
+            .formLogin(Customizer.withDefaults())
+            .httpBasic(Customizer.withDefaults());
         return http.build();
     }
 
@@ -38,6 +41,11 @@ public class DemoRuntimeConfiguration {
                 .password("{noop}demo1234")
                 .roles("ADMIN", "LOGISTICS")
                 .build());
+    }
+
+    @Bean
+    public PasswordEncoder demoPasswordEncoder() {
+        return PasswordEncoderFactories.createDelegatingPasswordEncoder();
     }
 
     @Bean
